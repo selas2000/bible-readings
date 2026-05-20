@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bible Daily Readings</title>
+    <link rel="preconnect" href="https://bible-api.com" />
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <main class="shell">
+      <section class="reader-panel" aria-labelledby="app-title">
+        <div class="masthead">
+          <img src="assets/stained-glass.svg" alt="" class="masthead-art" />
+          <div>
+            <p class="eyebrow">Daily scripture reader</p>
+            <h1 id="app-title">Find a verse, chapter, or daily reading.</h1>
+          </div>
+        </div>
+
+        <form class="search-form" id="verse-form">
+          <label>
+            <span>Book name</span>
+            <select id="book" name="book" required>
+              <option value="">Choose a book</option>
+            </select>
+          </label>
+
+          <div class="form-row">
+            <label>
+              <span>Chapter</span>
+              <input id="chapter" name="chapter" type="number" min="1" placeholder="3" required />
+            </label>
+
+            <label>
+              <span>Verse</span>
+              <input id="verse" name="verse" type="text" placeholder="16 or 16-18" />
+            </label>
+          </div>
+
+          <button type="submit">Search reading</button>
+        </form>
+
+        <div class="quick-picks" aria-label="Popular verse searches">
+          <button type="button" data-ref="Psalm 23">Psalm 23</button>
+          <button type="button" data-ref="Romans 8:28">Romans 8:28</button>
+          <button type="button" data-ref="Matthew 5:3-10">Matthew 5:3-10</button>
+        </div>
+      </section>
+
+      <section class="results-panel" aria-live="polite">
+        <article class="reading-card today-card">
+          <div class="card-heading">
+            <p class="eyebrow">Today</p>
+            <button id="refresh-daily" type="button" title="Load another daily reading">Refresh</button>
+          </div>
+          <h2 id="daily-title">Daily reading</h2>
+          <p id="daily-text" class="verse-text">Loading today's reading...</p>
+        </article>
+
+        <article class="reading-card">
+          <div class="card-heading">
+            <p class="eyebrow">Search result</p>
+            <button id="copy-result" type="button" title="Copy result">Copy</button>
+          </div>
+          <h2 id="result-title">John 3:16</h2>
+          <p id="result-text" class="verse-text">
+            Enter a book, chapter, and verse above to load a passage.
+          </p>
+          <p id="status" class="status"></p>
+        </article>
+      </section>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
